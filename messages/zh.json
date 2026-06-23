@@ -134,10 +134,36 @@
   },
   "landing": {
     "hero": {
-      "titleLine1": "Build Your AI App",
-      "titleLine2": "In Record Time",
-      "subtitle": "A production-ready AI SaaS framework with auth, billing, payments, and AI chat built in.",
-      "subtitleAccent": "Focus on your core feature. We handle the rest."
+      "titleLine1": "AI 智能食谱",
+      "titleLine2": "今天吃什么",
+      "subtitle": "拍照识别食材，AI 即时生成个性化菜谱，",
+      "subtitleAccent": "告别「今天吃什么」的难题。",
+      "cta": "开始做饭",
+      "ctaSecondary": "了解功能"
+    },
+    "features": {
+      "sectionLabel": "核心能力",
+      "title": "从食材到餐桌",
+      "titleMuted": "AI 全程陪伴。",
+      "subtitle": "VeloChef 帮你管理食材库存、生成个性化菜谱、分析营养并生成购物清单。",
+      "items": {
+        "pantry": {
+          "title": "AI 食材识别",
+          "description": "拍照或输入现有食材，AI 自动识别并建立库存，告别手动记录。"
+        },
+        "recipe": {
+          "title": "智能菜谱生成",
+          "description": "基于现有食材和饮食偏好，AI 即时生成个性化菜谱，解决今天吃什么。"
+        },
+        "nutrition": {
+          "title": "营养分析",
+          "description": "自动计算每道菜的营养成分，提供健康饮食建议，辅助膳食管理。"
+        },
+        "shopping": {
+          "title": "智能购物清单",
+          "description": "根据缺少的食材一键生成购物清单，支持跳转合作电商平台购买。"
+        }
+      }
     }
   },
   "dashboard": {
@@ -345,5 +371,59 @@
     "products": "Products",
     "promoCodes": "Promo Codes",
     "overview": "Overview"
+  },
+  "recipe": {
+    "title": "VeloChef 厨房",
+    "headline": "用现有食材，AI 帮你决定今天吃什么",
+    "subtitle": "添加食材、生成菜谱、查看营养分析，一键生成购物清单。",
+    "demoHint": "演示模式：无需登录即可体验核心功能，登录后可保存数据。",
+    "pantry": {
+      "title": "我的食材",
+      "textTab": "文字输入",
+      "photoTab": "拍照识别",
+      "textPlaceholder": "例如：3个鸡蛋、2个番茄、1个洋葱、200克大米",
+      "parseButton": "AI 识别食材",
+      "photoButton": "上传食材照片",
+      "current": "当前库存",
+      "empty": "请先添加食材",
+      "emptyHint": "输入或拍照添加食材",
+      "added": "食材已添加",
+      "recognized": "食材识别完成"
+    },
+    "recipe": {
+      "title": "AI 菜谱",
+      "generateButton": "生成今日菜谱",
+      "empty": "添加食材后，点击生成按钮获取 AI 菜谱",
+      "generated": "菜谱生成成功",
+      "ingredients": "所需食材",
+      "steps": "烹饪步骤",
+      "missing": "需购买",
+      "prepTime": "备料 {minutes} 分钟",
+      "servings": "{count} 人份",
+      "rate": "评价这道菜",
+      "rated": "感谢你的评价，我们会越来越懂你"
+    },
+    "nutrition": {
+      "title": "营养分析（每份）",
+      "calories": "热量",
+      "protein": "蛋白质",
+      "carbs": "碳水",
+      "fat": "脂肪"
+    },
+    "shopping": {
+      "title": "购物清单",
+      "generateButton": "生成购物清单",
+      "created": "购物清单已创建",
+      "buy": "去购买"
+    },
+    "preferences": {
+      "title": "口味偏好",
+      "dietary": "饮食标签",
+      "cuisine": "偏好菜系",
+      "allergies": "过敏源",
+      "spiceLevel": "辣度",
+      "save": "保存偏好",
+      "saved": "偏好已保存，推荐会越来越精准"
+    }
   }
 }

@@ -134,10 +134,36 @@
   },
   "landing": {
     "hero": {
-      "titleLine1": "Build Your AI App",
-      "titleLine2": "In Record Time",
-      "subtitle": "A production-ready AI SaaS framework with auth, billing, payments, and AI chat built in.",
-      "subtitleAccent": "Focus on your core feature. We handle the rest."
+      "titleLine1": "AI Recipe Assistant",
+      "titleLine2": "What's for Dinner?",
+      "subtitle": "Snap a photo of your ingredients, get personalized recipes instantly.",
+      "subtitleAccent": "Never wonder what to cook again.",
+      "cta": "Start Cooking",
+      "ctaSecondary": "Explore Features"
+    },
+    "features": {
+      "sectionLabel": "Core Features",
+      "title": "From Ingredients",
+      "titleMuted": "to Your Table.",
+      "subtitle": "VeloChef helps you manage pantry inventory, generate personalized recipes, analyze nutrition, and build shopping lists.",
+      "items": {
+        "pantry": {
+          "title": "AI Ingredient Recognition",
+          "description": "Snap a photo or type your ingredients — AI builds your pantry automatically."
+        },
+        "recipe": {
+          "title": "Smart Recipe Generation",
+          "description": "Get personalized recipes based on what you have and your dietary preferences."
+        },
+        "nutrition": {
+          "title": "Nutrition Analysis",
+          "description": "Automatic nutrition breakdown and health tips for every recipe."
+        },
+        "shopping": {
+          "title": "Smart Shopping Lists",
+          "description": "One-click shopping lists for missing ingredients with affiliate store links."
+        }
+      }
     }
   },
   "dashboard": {
@@ -345,5 +371,59 @@
     "products": "Products",
     "promoCodes": "Promo Codes",
     "overview": "Overview"
+  },
+  "recipe": {
+    "title": "VeloChef Kitchen",
+    "headline": "Turn what you have into tonight's dinner",
+    "subtitle": "Add ingredients, generate recipes, view nutrition, and build shopping lists.",
+    "demoHint": "Demo mode: try core features without signing in. Log in to save your data.",
+    "pantry": {
+      "title": "My Pantry",
+      "textTab": "Text Input",
+      "photoTab": "Photo Scan",
+      "textPlaceholder": "e.g. 3 eggs, 2 tomatoes, 1 onion, 200g rice",
+      "parseButton": "AI Parse Ingredients",
+      "photoButton": "Upload Ingredient Photo",
+      "current": "Current Inventory",
+      "empty": "Please add ingredients first",
+      "emptyHint": "Type or snap a photo to add ingredients",
+      "added": "Ingredients added",
+      "recognized": "Ingredients recognized"
+    },
+    "recipe": {
+      "title": "AI Recipe",
+      "generateButton": "Generate Recipe",
+      "empty": "Add ingredients and click generate to get your AI recipe",
+      "generated": "Recipe generated successfully",
+      "ingredients": "Ingredients",
+      "steps": "Steps",
+      "missing": "need to buy",
+      "prepTime": "Prep {minutes} min",
+      "servings": "{count} servings",
+      "rate": "Rate this recipe",
+      "rated": "Thanks! We'll learn your taste preferences"
+    },
+    "nutrition": {
+      "title": "Nutrition (per serving)",
+      "calories": "Calories",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat"
+    },
+    "shopping": {
+      "title": "Shopping Lists",
+      "generateButton": "Create Shopping List",
+      "created": "Shopping list created",
+      "buy": "Buy"
+    },
+    "preferences": {
+      "title": "Taste Preferences",
+      "dietary": "Dietary Tags",
+      "cuisine": "Cuisine Preferences",
+      "allergies": "Allergies",
+      "spiceLevel": "Spice Level",
+      "save": "Save Preferences",
+      "saved": "Preferences saved — recommendations will improve"
+    }
   }
 }

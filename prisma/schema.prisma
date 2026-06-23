@@ -248,6 +248,10 @@ model User {
   touchSchedules          TouchSchedule[]
   supportTickets          SupportTicket[]
   notificationPreferences UserNotificationPreference[]
+  pantryItems             PantryItem[]
+  recipeRecords           RecipeRecord[]
+  tasteProfile            UserTasteProfile?
+  shoppingLists           ShoppingList[]
 
   @@index([createdAt])
   @@index([deviceKeyAtSignup, createdAt])
@@ -1549,4 +1553,100 @@ model SupportSyncCursor {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("support_sync_cursors")
+}
+
+enum PantryItemSource {
+  MANUAL
+  PHOTO
+  TEXT
+}
+
+enum ShoppingListStatus {
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+model PantryItem {
+  id        String           @id @default(cuid())
+  userId    String           @map("user_id")
+  name      String
+  quantity  String?
+  unit      String?
+  category  String?
+  source    PantryItemSource @default(MANUAL)
+  expiresAt DateTime?        @map("expires_at")
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("pantry_items")
+}
+
+model RecipeRecord {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  title        String
+  description  String?
+  ingredients  Json
+  steps        Json
+  nutrition    Json?
+  missingItems Json?    @map("missing_items")
+  prepTime     Int?     @map("prep_time")
+  cookTime     Int?     @map("cook_time")
+  servings     Int?
+  tags         String[] @default([])
+  rating       Int?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("recipe_records")
+}
+
+model UserTasteProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique @map("user_id")
+  dietaryTags  String[] @default([]) @map("dietary_tags")
+  allergies    String[] @default([])
+  cuisinePrefs String[] @default([]) @map("cuisine_prefs")
+  spiceLevel   Int      @default(3) @map("spice_level")
+  learnedPrefs Json?    @map("learned_prefs")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_taste_profiles")
+}
+
+model ShoppingList {
+  id        String             @id @default(cuid())
+  userId    String             @map("user_id")
+  recipeId  String?            @map("recipe_id")
+  title     String
+  status    ShoppingListStatus @default(ACTIVE)
+  createdAt DateTime           @default(now()) @map("created_at")
+  updatedAt DateTime           @updatedAt @map("updated_at")
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     ShoppingListItem[]
+
+  @@index([userId, status])
+  @@map("shopping_lists")
+}
+
+model ShoppingListItem {
+  id             String       @id @default(cuid())
+  shoppingListId String       @map("shopping_list_id")
+  name           String
+  quantity       String?
+  unit           String?
+  checked        Boolean      @default(false)
+  affiliateUrl   String?      @map("affiliate_url")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  shoppingList   ShoppingList @relation(fields: [shoppingListId], references: [id], onDelete: Cascade)
+
+  @@index([shoppingListId])
+  @@map("shopping_list_items")
 }

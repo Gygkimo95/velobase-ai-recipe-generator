@@ -8,6 +8,7 @@ import { adminRouter } from "@/server/admin/routers";
 import { accountRouter } from "@/server/api/routers/account";
 import { notificationRouter } from "@/server/api/routers/notification";
 import { exampleRouter } from "@/modules/example/server/router";
+import { recipeRouter } from "@/modules/recipe/server/router";
 import { agentRouter } from "@/server/api/routers/agent";
 import { userAgentRouter } from "@/server/api/routers/user-agent";
 import { conversationRouter } from "@/server/api/routers/conversation";
@@ -39,6 +40,7 @@ export const appRouter = createTRPCRouter({
   notification: notificationRouter,
   account: accountRouter,
   example: exampleRouter,
+  recipe: recipeRouter,
 
   // AI Chat module
   agent: agentRouter,
